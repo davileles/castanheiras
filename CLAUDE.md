@@ -14,6 +14,12 @@
 - Sempre dizer **arquivo + repositório** de cada mudança.
 - O Davi não tem terminal local: trabalha por interfaces web (GitHub web, Railway, Claude). Nunca pedir que ele rode comando local.
 
+### Modelos: Fable analisa e define, Opus executa
+- O modelo principal da sessão (**Fable**) faz a **análise, o diagnóstico e a definição** do que será feito: escopo, plano, arquivos envolvidos e critérios de validação.
+- **Toda implementação** (editar arquivos, escrever código, rodar as validações) é delegada ao subagente **`executor`** (`.claude/agents/executor.md`, modelo **Opus**), com um plano completo e autocontido — o executor não vê a conversa.
+- O executor **não faz commit nem push**. O principal **revisa o diff e as validações** e só então faz commit e push conforme as regras de Git abaixo.
+- Se o subagente `executor` não estiver disponível na sessão, delegar a um subagente genérico com `model: opus`. Só implementar direto se não houver ferramenta de subagente — e avisar o Davi.
+
 ### Git / deploy
 - Commit e push **direto na `main`**, sem branch e sem PR — inclusive em sessão na nuvem que sugira branch `claude/...`.
 - O push **publica em produção na hora** (GitHub Pages em 1–10 min; Railway faz deploy automático a cada commit). **Nunca** pedir redeploy manual no Railway.
